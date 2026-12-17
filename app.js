@@ -86,18 +86,15 @@ function render() {
   const ids = new Set(cards.keys());
   for (const [id, view] of views) if (!ids.has(id)) { view.el.remove(); views.delete(id); }
   cards.forEach((data, id) => {
-    if (views.has(id)) { const v=views.get(id); if(document.activeElement!==v.title) v.title.value=data.get('title'); paint(id); return; }
+    if (views.has(id)) { paint(id); return; }
     const el = template.content.firstElementChild.cloneNode(true);
-    const title = el.querySelector('.card-title');
     const canvas = el.querySelector('canvas');
     const wrap = el.querySelector('.canvas-wrap');
     const hint = el.querySelector('.empty-hint');
-    title.value = data.get('title');
     el.style.setProperty('--tilt', `${(views.size % 2 ? 0.25 : -0.2)}deg`);
-    const view = { el, title, canvas, wrap, hint, data };
+    const view = { el, canvas, wrap, hint, data };
     views.set(id, view); boards.append(el);
 
-    title.addEventListener('change', () => data.set('title', title.value.trim() || 'Untitled card'));
     el.querySelector('.remove').addEventListener('click', () => { if (cards.size > 1) cards.delete(id); else showToast('Keep at least one card'); });
     el.querySelector('.clear').addEventListener('click', () => { const s=data.get('strokes'); if(s.length) s.delete(0,s.length); });
     el.querySelector('.undo').addEventListener('click', () => {
