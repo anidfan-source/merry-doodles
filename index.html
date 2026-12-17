@@ -93,8 +93,11 @@
 
   <script type="module" src="app.js?v=one-shared-room"></script>
   <script>
-    const visibleRoom = new URLSearchParams(location.search).get('room');
-    if (visibleRoom) document.querySelector('#roomCode strong').textContent = visibleRoom.toUpperCase();
+    const fixedRoom = 'christmas-main-room';
+    const fixedParams = new URLSearchParams(location.search);
+    fixedParams.set('room', fixedRoom);
+    history.replaceState({}, '', `${location.pathname}?${fixedParams}`);
+    document.querySelector('#roomCode strong').textContent = fixedRoom.toUpperCase();
   </script>
 </body>
 </html>
