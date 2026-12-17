@@ -22,15 +22,8 @@ const user = { name: guest, color: palette[Math.floor(Math.random() * palette.le
 awareness.setLocalStateField('user', user);
 awareness.setLocalStateField('ready', false);
 
-const prompts = [
-  'Santa stuck in a video call', 'A snowman working from home',
-  'The office party on the moon', 'A reindeer with a new job',
-  'The worst Christmas jumper ever', 'An elf delivering a presentation',
-  'A gingerbread team meeting', 'The boss as a Christmas tree',
-  'A festive invention nobody needs', 'Your team as holiday movie characters'
-];
 if (!game.has('round')) {
-  game.set('round', 1); game.set('prompt', 'Ready for a merry challenge?'); game.set('endsAt', 0);
+  game.set('round', 1); game.set('prompt', ''); game.set('endsAt', 0);
 }
 
 let ink = '#173f35';
@@ -136,7 +129,8 @@ function renderPresence() {
 
 function renderGame(){
   document.querySelector('#roundNumber').textContent=game.get('round')||1;
-  document.querySelector('#gamePrompt').textContent=game.get('prompt')||'Ready for a merry challenge?';
+  const prompt=document.querySelector('#gamePrompt');
+  if(document.activeElement!==prompt) prompt.value=game.get('prompt')||'';
 }
 
 function tickTimer(){
@@ -147,6 +141,7 @@ function tickTimer(){
 }
 
 game.observe(()=>{renderGame();tickTimer()});
+document.querySelector('#gamePrompt').addEventListener('input',e=>game.set('prompt',e.target.value));
 document.querySelector('#readyButton').addEventListener('click',e=>{
   const next=!awareness.getLocalState()?.ready; awareness.setLocalStateField('ready',next);
   e.currentTarget.classList.toggle('active',next); e.currentTarget.textContent=next?'Ready!':"I'm ready";
@@ -154,9 +149,7 @@ document.querySelector('#readyButton').addEventListener('click',e=>{
 document.querySelector('#roundButton').addEventListener('click',()=>{
   doc.transact(()=>{
     game.set('round',(game.get('round')||0)+1);
-    let next=prompts[Math.floor(Math.random()*prompts.length)];
-    if(next===game.get('prompt')) next=prompts[(prompts.indexOf(next)+1)%prompts.length];
-    game.set('prompt',next); game.set('endsAt',Date.now()+60000);
+    game.set('endsAt',Date.now()+60000);
   });
   awareness.setLocalStateField('ready',false);
   const b=document.querySelector('#readyButton'); b.classList.remove('active'); b.textContent="I'm ready";
