@@ -133,7 +133,7 @@ function tickTimer(){
   const left=Math.max(0,Math.ceil(((game.get('endsAt')||0)-Date.now())/1000));
   const min=String(Math.floor(left/60)).padStart(2,'0'), sec=String(left%60).padStart(2,'0');
   const timer=document.querySelector('#timer'); timer.textContent=`${min}:${sec}`; timer.classList.toggle('urgent',left>0&&left<=10);
-  document.querySelector('#roundButton').textContent=left>0?'New prompt':'Start round';
+  document.querySelector('#roundButton').textContent=left>0?'Restart timer':'Start timer';
 }
 
 game.observe(()=>{renderGame();tickTimer()});
@@ -145,9 +145,13 @@ document.querySelector('#resetCounter').addEventListener('click',()=>{
   doc.transact(()=>{game.set('round',1);game.set('endsAt',0)});
   showToast('Round counter reset');
 });
+document.querySelector('#stopTimer').addEventListener('click',()=>{game.set('endsAt',0);showToast('Timer stopped')});
+document.querySelector('#nextRound').addEventListener('click',()=>{
+  doc.transact(()=>{game.set('round',(game.get('round')||0)+1);game.set('endsAt',0)});
+  showToast('Moved to the next round');
+});
 document.querySelector('#roundButton').addEventListener('click',()=>{
   doc.transact(()=>{
-    game.set('round',(game.get('round')||0)+1);
     game.set('endsAt',Date.now()+60000);
   });
   awareness.setLocalStateField('ready',false);
