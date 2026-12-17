@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a3d2f" />
+  <title>Host Dashboard — Kylies Khristmas Challenge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Fraunces:opsz,wght@9..144,700;9..144,800&display=swap" rel="stylesheet" />
+  <style>
+    :root{--pine:#0a3d2f;--cream:#f7f1df;--paper:#fffdf7;--red:#c84236;--gold:#e4a833;--ink:#17352e}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px "DM Sans",sans-serif}.topbar{min-height:76px;padding:14px clamp(18px,5vw,68px);display:flex;align-items:center;justify-content:space-between;gap:18px;background:var(--pine);color:#fff;border-bottom:3px solid rgba(228,168,51,.55)}.brand{font:700 1.2rem "Fraunces",serif}.brand strong{color:#f3c85d}.room-jump{display:flex;gap:7px;flex-wrap:wrap}.room-jump a{display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(255,255,255,.3);border-radius:50%;color:#fff;text-decoration:none;font-weight:700}.room-jump a:hover{background:#fff;color:var(--pine)}main{width:min(1440px,calc(100% - 32px));margin:auto;padding:48px 0 80px}.eyebrow{margin:0 0 8px;color:var(--red);font-size:.76rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700}h1{margin:0;font:800 clamp(2.4rem,5vw,4.5rem)/1 "Fraunces",serif;letter-spacing:-.04em}.intro{margin:15px 0 36px;color:#60736c;max-width:650px;line-height:1.6}.rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.room-card{background:var(--paper);border:1px solid rgba(23,63,53,.14);border-radius:16px;overflow:hidden;box-shadow:0 16px 42px rgba(20,55,44,.11)}.room-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px}.room-name{display:flex;align-items:center;gap:10px;font:700 1.05rem "Fraunces",serif}.room-number{display:grid;place-items:center;width:31px;height:31px;border-radius:50%;background:var(--red);color:#fff;font:700 .85rem "DM Sans",sans-serif}.actions{display:flex;gap:7px}.actions button,.actions a{border:0;border-radius:999px;padding:8px 12px;font:700 .74rem "DM Sans",sans-serif;text-decoration:none;cursor:pointer}.copy{background:#e8eee9;color:var(--pine)}.open{background:var(--pine);color:#fff}.preview{height:390px;border-top:1px solid #e8e2d5;background:#fff;overflow:hidden}.preview iframe{width:100%;height:100%;border:0}.toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,18px);padding:12px 18px;border-radius:9px;background:var(--pine);color:#fff;opacity:0;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}@media(max-width:900px){.rooms{grid-template-columns:1fr}.preview{height:360px}}@media(max-width:560px){.topbar{align-items:flex-start;flex-direction:column}.preview{height:310px}.room-head{align-items:flex-start}.actions{flex-direction:column}main{padding-top:34px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><strong>Kylies Khristmas</strong> Challenge · Host</div>
+    <nav class="room-jump" aria-label="Jump to room">
+      <a href="#room-1">1</a><a href="#room-2">2</a><a href="#room-3">3</a><a href="#room-4">4</a><a href="#room-5">5</a>
+    </nav>
+  </header>
+  <main>
+    <p class="eyebrow">Host control room</p>
+    <h1>All five rooms,<br>one festive view.</h1>
+    <p class="intro">Watch each team draw live, open a room to join in, or copy its private room link to send to the right group.</p>
+    <section class="rooms" id="rooms" aria-label="Live drawing rooms"></section>
+  </main>
+  <div class="toast" id="toast" role="status">Room link copied!</div>
+  <script>
+    const root=document.querySelector('#rooms');
+    for(let i=1;i<=5;i++){
+      const room=`kylie-room-${i}`;
+      const url=new URL('./',location.href);url.searchParams.set('room',room);
+      const card=document.createElement('article');card.className='room-card';card.id=`room-${i}`;
+      card.innerHTML=`<div class="room-head"><div class="room-name"><span class="room-number">${i}</span>Room ${i}</div><div class="actions"><button class="copy" type="button">Copy link</button><a class="open" href="${url}" target="_blank">Open room</a></div></div><div class="preview"><iframe src="${url}" title="Live preview of room ${i}" loading="lazy"></iframe></div>`;
+      card.querySelector('.copy').addEventListener('click',async()=>{await navigator.clipboard.writeText(url);const t=document.querySelector('#toast');t.textContent=`Room ${i} link copied!`;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),1800)});
+      root.append(card);
+    }
+  </script>
+</body>
+</html>
+
