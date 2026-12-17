@@ -4,7 +4,7 @@ import { WebrtcProvider } from 'https://esm.sh/y-webrtc@10.3.0?deps=yjs@13.6.20'
 const params = new URLSearchParams(location.search);
 let room = params.get('room');
 if (!room) {
-  room = 'kylie-main-room';
+  room = document.body.dataset.defaultRoom || 'kylie-main-room';
   params.set('room', room);
   history.replaceState({}, '', `${location.pathname}?${params}`);
 }
