@@ -127,8 +127,6 @@ function renderPresence() {
 
 function renderGame(){
   document.querySelector('#roundNumber').textContent=game.get('round')||1;
-  const prompt=document.querySelector('#gamePrompt');
-  if(document.activeElement!==prompt) prompt.value=game.get('prompt')||'';
 }
 
 function tickTimer(){
@@ -139,7 +137,6 @@ function tickTimer(){
 }
 
 game.observe(()=>{renderGame();tickTimer()});
-document.querySelector('#gamePrompt').addEventListener('input',e=>game.set('prompt',e.target.value));
 document.querySelector('#readyButton').addEventListener('click',e=>{
   const next=!awareness.getLocalState()?.ready; awareness.setLocalStateField('ready',next);
   e.currentTarget.classList.toggle('active',next); e.currentTarget.textContent=next?'Ready!':"I'm ready";
