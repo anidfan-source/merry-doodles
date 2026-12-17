@@ -86,13 +86,12 @@
       <div class="canvas-wrap">
         <canvas></canvas>
         <div class="remote-cursors"></div>
-        <p class="empty-hint">Draw something wonderful</p>
       </div>
       <div class="card-foot"><span>LIVE CANVAS</span><span class="holly">● ●</span></div>
     </article>
   </template>
 
-  <script type="module" src="app.js?v=round-controls"></script>
+  <script type="module" src="app.js?v=resizable-cards"></script>
   <script>
     const visibleRoom = new URLSearchParams(location.search).get('room');
     if (visibleRoom) document.querySelector('#roomCode strong').textContent = visibleRoom.toUpperCase();
