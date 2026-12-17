@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a3d2f" />
+  <meta name="description" content="A festive, live collaborative drawing room." />
+  <title>Merry Doodles — Draw together</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,700;9..144,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Merry Doodles home">
+      <span class="brand-mark">✦</span>
+      <span><strong>Merry</strong> Doodles</span>
+    </a>
+    <div class="room-meta">
+      <div class="presence" id="presence" aria-live="polite"></div>
+      <button class="share-button" id="shareButton" type="button">
+        <span>Share room</span><span aria-hidden="true">❄</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">The remote team drawing game</p>
+        <h1>Draw something<br><em>merry together.</em></h1>
+      </div>
+      <p class="intro">Bring the team together for quick festive drawing rounds. Share the room, reveal a prompt and race the clock — no account needed.</p>
+    </section>
+
+    <section class="game-panel" aria-label="Current game round">
+      <div class="round-badge"><span>ROUND</span><strong id="roundNumber">1</strong></div>
+      <div class="prompt-block"><span class="game-label">Your festive challenge</span><strong id="gamePrompt">Ready for a merry challenge?</strong></div>
+      <div class="timer" id="timer" aria-live="polite">01:00</div>
+      <div class="game-actions"><button class="ready-button" id="readyButton" type="button">I'm ready</button><button class="round-button" id="roundButton" type="button">Start round</button></div>
+    </section>
+    <p class="game-note" id="gameNote">When everyone is ready, any teammate can start the next prompt.</p>
+
+    <section class="toolbar" aria-label="Drawing tools">
+      <div class="tool-group colors" role="group" aria-label="Pen color">
+        <span class="tool-label">Ink</span>
+        <button class="swatch active" data-color="#173f35" style="--swatch:#173f35" aria-label="Pine green"></button>
+        <button class="swatch" data-color="#c84236" style="--swatch:#c84236" aria-label="Christmas red"></button>
+        <button class="swatch" data-color="#e4a833" style="--swatch:#e4a833" aria-label="Golden yellow"></button>
+        <button class="swatch" data-color="#5c78b8" style="--swatch:#5c78b8" aria-label="Winter blue"></button>
+      </div>
+      <div class="divider"></div>
+      <div class="tool-group" role="group" aria-label="Brush size">
+        <span class="tool-label">Brush</span>
+        <button class="size-button" data-size="3" aria-label="Small brush"><i style="--size:4px"></i></button>
+        <button class="size-button active" data-size="7" aria-label="Medium brush"><i style="--size:8px"></i></button>
+        <button class="size-button" data-size="14" aria-label="Large brush"><i style="--size:13px"></i></button>
+      </div>
+      <button class="add-card" id="addCard" type="button"><span aria-hidden="true">＋</span> Add a card</button>
+    </section>
+
+    <section class="boards" id="boards" aria-label="Drawing cards"></section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Room link copied!</div>
+
+  <template id="cardTemplate">
+    <article class="drawing-card">
+      <div class="card-head">
+        <input class="card-title" aria-label="Card title" maxlength="32" />
+        <div class="card-actions">
+          <button class="icon-button undo" type="button" aria-label="Undo last stroke" title="Undo">↶</button>
+          <button class="icon-button clear" type="button" aria-label="Clear drawing" title="Clear">⌫</button>
+          <button class="icon-button remove" type="button" aria-label="Remove card" title="Remove">×</button>
+        </div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas></canvas>
+        <div class="remote-cursors"></div>
+        <p class="empty-hint">Draw something wonderful</p>
+      </div>
+      <div class="card-foot"><span>LIVE CANVAS</span><span class="holly">● ●</span></div>
+    </article>
+  </template>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
+
