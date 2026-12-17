@@ -1,5 +1,5 @@
 import * as Y from 'https://esm.sh/yjs@13.6.20';
-import { WebrtcProvider } from 'https://esm.sh/y-webrtc@10.3.0?deps=yjs@13.6.20';
+import { WebsocketProvider } from 'https://esm.sh/y-websocket@2.0.4?deps=yjs@13.6.20';
 
 const params = new URLSearchParams(location.search);
 const room = 'christmas-main-room';
@@ -11,12 +11,10 @@ if (params.get('room') !== room) {
 const doc = new Y.Doc();
 const cards = doc.getMap('cards');
 const game = doc.getMap('game');
-const provider = new WebrtcProvider(`merry-doodles-${room}`, doc, {
-  signaling: ['wss://signaling.yjs.dev', 'wss://y-webrtc-signaling-eu.herokuapp.com']
-});
+const provider = new WebsocketProvider('wss://demos.yjs.dev/ws', `merry-doodles-${room}`, doc);
 const awareness = provider.awareness;
 const palette = ['#c84236','#e4a833','#5c78b8','#6d8d57','#9b6bb3'];
-const guest = `Elf ${Math.floor(100 + Math.random() * 900)}`;
+const guest = 'Participant';
 const user = { name: guest, color: palette[Math.floor(Math.random() * palette.length)] };
 awareness.setLocalStateField('user', user);
 awareness.setLocalStateField('ready', false);
@@ -115,8 +113,7 @@ function paintPreview(view, stroke){ paint([...views].find(([,v])=>v===view)?.[0
 function renderPresence() {
   const states = [...awareness.getStates().values()];
   const root = document.querySelector('#presence'); root.innerHTML='';
-  states.slice(0,4).forEach((s,i)=>{const a=document.createElement('span');a.className='avatar';a.style.background=s.user?.color||palette[i%palette.length];a.textContent=(s.user?.name||'?').split(' ').map(x=>x[0]).join('');a.title=s.user?.name||'Guest';root.append(a)});
-  const count=document.createElement('span');count.className='presence-count';count.textContent=`${states.length} here`;root.append(count);
+  const count=document.createElement('span');count.className='presence-count';count.textContent=`${states.length} connected`;root.append(count);
   const readyCount=states.filter(s=>s.ready).length;
   document.querySelector('#gameNote').textContent=`${readyCount} of ${states.length} teammate${states.length===1?'':'s'} ready · anyone can start the next round`;
   document.querySelectorAll('.remote-cursors').forEach(x=>x.innerHTML='');
