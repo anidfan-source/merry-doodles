@@ -40,7 +40,6 @@
 
     <section class="game-panel" aria-label="Current game round">
       <div class="round-badge"><span>ROUND</span><strong id="roundNumber">1</strong></div>
-      <div class="prompt-block"><label class="game-label" for="gamePrompt">Challenge for this round</label><input id="gamePrompt" maxlength="100" placeholder="Type your own drawing challenge…" aria-label="Drawing challenge" /></div>
       <div class="timer" id="timer" aria-live="polite">01:00</div>
       <div class="game-actions"><button class="ready-button" id="readyButton" type="button">I'm ready</button><button class="reset-button" id="resetCounter" type="button">Reset counter</button><button class="round-button" id="roundButton" type="button">Start round</button></div>
     </section>
@@ -92,7 +91,7 @@
     </article>
   </template>
 
-  <script type="module" src="app.js?v=reset-counter"></script>
+  <script type="module" src="app.js?v=no-challenge-input"></script>
   <script>
     const visibleRoom = new URLSearchParams(location.search).get('room');
     if (visibleRoom) document.querySelector('#roomCode strong').textContent = visibleRoom.toUpperCase();
