@@ -15,7 +15,7 @@
 <body>
   <header class="topbar">
     <div class="brand"><strong>Kylies Khristmas</strong> Challenge · Host</div>
-    <nav class="room-jump" aria-label="Open game room"><a href="./?room=kylie-main-room" target="_blank">1</a></nav>
+    <nav class="room-jump" aria-label="Open game room"><a href="./?room=christmas-main-room" target="_blank">1</a></nav>
   </header>
   <main>
     <p class="eyebrow">Host control room</p>
@@ -27,7 +27,7 @@
   <script>
     const root=document.querySelector('#rooms');
     for(let i=1;i<=1;i++){
-      const room='kylie-main-room';
+      const room='christmas-main-room';
       const url=new URL('./',location.href);url.searchParams.set('room',room);
       const card=document.createElement('article');card.className='room-card';card.id=`room-${i}`;
       card.innerHTML=`<div class="room-head"><div class="room-name"><span class="room-number">1</span>Main game room</div><div class="actions"><button class="copy" type="button">Copy team link</button><a class="open" href="${url}" target="_blank">Open room</a></div></div><div class="preview"><iframe src="${url}" title="Live preview of the main game room"></iframe></div>`;
