@@ -157,7 +157,11 @@ awareness.on('change', renderPresence);
 window.addEventListener('resize', () => views.forEach((_,id)=>paint(id)));
 document.querySelectorAll('.swatch').forEach(b=>b.addEventListener('click',()=>{document.querySelector('.swatch.active')?.classList.remove('active');b.classList.add('active');ink=b.dataset.color}));
 document.querySelectorAll('.size-button').forEach(b=>b.addEventListener('click',()=>{document.querySelector('.size-button.active')?.classList.remove('active');b.classList.add('active');brush=+b.dataset.size}));
-document.querySelector('#addCard').addEventListener('click',()=>createCard(`New idea ${cards.size+1}`));
+document.querySelector('#addCard').addEventListener('click',()=>{
+  createCard(`New idea ${cards.size+1}`);
+  showToast('New drawing card added');
+  requestAnimationFrame(()=>boards.lastElementChild?.scrollIntoView({behavior:'smooth',block:'center'}));
+});
 document.querySelector('#shareButton').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);showToast('Room link copied!')}catch{showToast('Copy the link from your address bar')}});
 function showToast(msg){const t=document.querySelector('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.classList.remove('show'),2200)}
 render(); renderPresence(); renderGame(); tickTimer(); setInterval(tickTimer,250);
