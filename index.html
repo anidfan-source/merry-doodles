@@ -37,7 +37,7 @@
 
     <section class="game-panel" aria-label="Current game round">
       <div class="round-badge"><span>ROUND</span><strong id="roundNumber">1</strong></div>
-      <div class="prompt-block"><span class="game-label">Your festive challenge</span><strong id="gamePrompt">Ready for a merry challenge?</strong></div>
+      <div class="prompt-block"><label class="game-label" for="gamePrompt">Challenge for this round</label><input id="gamePrompt" maxlength="100" placeholder="Type your own drawing challenge…" aria-label="Drawing challenge" /></div>
       <div class="timer" id="timer" aria-live="polite">01:00</div>
       <div class="game-actions"><button class="ready-button" id="readyButton" type="button">I'm ready</button><button class="round-button" id="roundButton" type="button">Start round</button></div>
     </section>
