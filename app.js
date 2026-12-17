@@ -144,6 +144,10 @@ document.querySelector('#readyButton').addEventListener('click',e=>{
   const next=!awareness.getLocalState()?.ready; awareness.setLocalStateField('ready',next);
   e.currentTarget.classList.toggle('active',next); e.currentTarget.textContent=next?'Ready!':"I'm ready";
 });
+document.querySelector('#resetCounter').addEventListener('click',()=>{
+  doc.transact(()=>{game.set('round',1);game.set('endsAt',0)});
+  showToast('Round counter reset');
+});
 document.querySelector('#roundButton').addEventListener('click',()=>{
   doc.transact(()=>{
     game.set('round',(game.get('round')||0)+1);
