@@ -21,6 +21,7 @@ const guest = `Elf ${Math.floor(100 + Math.random() * 900)}`;
 const user = { name: guest, color: palette[Math.floor(Math.random() * palette.length)] };
 awareness.setLocalStateField('user', user);
 awareness.setLocalStateField('ready', false);
+document.querySelector('#roomCode strong').textContent=room.toUpperCase();
 
 if (!game.has('round')) {
   game.set('round', 1); game.set('prompt', ''); game.set('endsAt', 0);
@@ -163,6 +164,7 @@ document.querySelector('#addCard').addEventListener('click',()=>{
   requestAnimationFrame(()=>boards.lastElementChild?.scrollIntoView({behavior:'smooth',block:'center'}));
 });
 document.querySelector('#shareButton').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);showToast('Room link copied!')}catch{showToast('Copy the link from your address bar')}});
+document.querySelector('#roomCode').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);showToast(`Room ${room.toUpperCase()} link copied!`)}catch{showToast(`Room ${room.toUpperCase()}`)}});
 function showToast(msg){const t=document.querySelector('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.classList.remove('show'),2200)}
 render(); renderPresence(); renderGame(); tickTimer(); setInterval(tickTimer,250);
 
