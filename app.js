@@ -70,7 +70,7 @@ function drawStroke(ctx, stroke, width, height) {
 
 function paint(id) {
   const view = views.get(id); if (!view) return;
-  const { canvas, data, wrap, hint } = view;
+  const { canvas, data, wrap } = view;
   const rect = wrap.getBoundingClientRect();
   const dpr = Math.min(devicePixelRatio || 1, 2);
   if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
@@ -80,21 +80,20 @@ function paint(id) {
   ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,rect.width,rect.height);
   const strokes = data.get('strokes')?.toArray() || [];
   strokes.forEach(s => drawStroke(ctx, s, rect.width, rect.height));
-  hint.hidden = strokes.length > 0;
 }
 
 function render() {
   const ids = new Set(cards.keys());
-  for (const [id, view] of views) if (!ids.has(id)) { view.el.remove(); views.delete(id); }
+  for (const [id, view] of views) if (!ids.has(id)) { view.observer?.disconnect(); view.el.remove(); views.delete(id); }
   cards.forEach((data, id) => {
     if (views.has(id)) { paint(id); return; }
     const el = template.content.firstElementChild.cloneNode(true);
     const canvas = el.querySelector('canvas');
     const wrap = el.querySelector('.canvas-wrap');
-    const hint = el.querySelector('.empty-hint');
     el.style.setProperty('--tilt', `${(views.size % 2 ? 0.25 : -0.2)}deg`);
-    const view = { el, canvas, wrap, hint, data };
+    const view = { el, canvas, wrap, data };
     views.set(id, view); boards.append(el);
+    view.observer=new ResizeObserver(()=>paint(id)); view.observer.observe(wrap);
 
     el.querySelector('.remove').addEventListener('click', () => { if (cards.size > 1) cards.delete(id); else showToast('Keep at least one card'); });
     el.querySelector('.clear').addEventListener('click', () => { const s=data.get('strokes'); if(s.length) s.delete(0,s.length); });
