@@ -1,4 +1,4 @@
-# Merry Doodles
+# Kylies Khristmas Challenge
 
 A Christmas-themed remote team drawing game built for static hosting. Start timed festive prompts, ready up with teammates, and draw together across multiple live cards. It uses Yjs and WebRTC, so visitors with the same room link see the round, strokes, cards, titles, and cursors update live without a custom backend.
 
